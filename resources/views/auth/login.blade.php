@@ -1,0 +1,114 @@
+
+@extends('layouts.auth')
+
+@section('title', 'Login')
+
+@section('content')
+
+<div class="login-container">
+
+    <div class="login-card">
+
+        <div class="login-header">
+
+            <div class="login-logo">
+                SPK
+            </div>
+
+            <h3>Sistem informasi Laporan SPK</h3>
+
+            <p>
+                Silakan login untuk melanjutkan
+            </p>
+
+        </div>
+
+        @if(session('success'))
+            <div class="alert alert-success">
+                {{ session('success') }}
+            </div>
+        @endif
+
+        @if($errors->any())
+            <div class="alert alert-danger">
+                {{ $errors->first() }}
+            </div>
+        @endif
+
+        <form action="{{ route('login.process') }}" method="POST">
+
+            @csrf
+
+            <div class="mb-3">
+                <label class="form-label">Username</label>
+
+                <input
+                    type="text"
+                    name="username"
+                    class="form-control"
+                    placeholder="Masukkan username"
+                    value="{{ old('username') }}"
+                    required
+                    autofocus
+                >
+            </div>
+
+            <div class="mb-4">
+                <label class="form-label">Password</label>
+
+                <div class="password-wrapper">
+                    <input
+                        type="password"
+                        name="password"
+                        id="password"
+                        class="form-control"
+                        placeholder="Masukkan password"
+                        required
+                    >
+
+                    <button
+                        type="button"
+                        class="toggle-password"
+                        id="togglePassword"
+                        aria-label="Lihat password"
+                        title="Lihat password"
+                    >
+                        <svg id="eyeIcon"
+                            xmlns="http://www.w3.org/2000/svg"
+                            width="20"
+                            height="20"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="2"
+                            stroke-linecap="round"
+                            stroke-linejoin="round">
+
+                            <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/>
+                            <circle cx="12" cy="12" r="3"/>
+
+                        </svg>
+                    </button>
+                </div>
+            </div>
+
+            <button type="submit" class="btn-login">
+                Login
+            </button>
+
+        </form>
+
+        <div class="register-link">
+            Belum memiliki akun?
+            <a href="{{ route('register') }}">Daftar sekarang</a>
+        </div>
+
+        <div class="login-footer">
+            Sistem Informasi Laporan SPK
+        </div>
+
+    </div>
+
+</div>
+
+@endsection
