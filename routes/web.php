@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\AuthController;
+use App\Http\Controllers\LaporanSpkController;
 use App\Http\Controllers\RegisterController;
 use Illuminate\Support\Facades\Route;
 
@@ -48,4 +49,9 @@ Route::middleware(['auth', 'role:petugas'])->group(function () {
         return view('petugas.dashboard');
     })->name('petugas.dashboard');
 
+});
+
+Route::middleware(['auth', 'role:admin,petugas'])->group(function () {
+    Route::resource('laporan-spk', LaporanSpkController::class)
+        ->names('laporan-spk');
 });

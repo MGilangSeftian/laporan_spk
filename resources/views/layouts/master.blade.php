@@ -13,9 +13,43 @@
     <link rel="stylesheet" href="{{ asset('assets/css/app.css') }}">
     <link rel="stylesheet" href="{{ asset('assets/css/dashboard.css') }}">
 
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
     @stack('styles')
 </head>
 <body>
+        {{-- Notifikasi popup (toast) --}}
+    <div class="toast-container position-fixed top-0 end-0 p-3" style="z-index: 1090;">
+
+        @if(session('success'))
+            <div class="toast notif-toast align-items-center text-bg-success border-0 shadow"
+                 role="alert" aria-live="assertive" aria-atomic="true" data-bs-delay="4000">
+                <div class="d-flex">
+                    <div class="toast-body">
+                        <i class="bi bi-check-circle-fill me-2"></i>
+                        {{ session('success') }}
+                    </div>
+                    <button type="button" class="btn-close btn-close-white me-2 m-auto"
+                            data-bs-dismiss="toast"></button>
+                </div>
+            </div>
+        @endif
+
+        @if(session('error') || $errors->any())
+            <div class="toast notif-toast align-items-center text-bg-danger border-0 shadow"
+                 role="alert" aria-live="assertive" aria-atomic="true" data-bs-delay="6000">
+                <div class="d-flex">
+                    <div class="toast-body">
+                        <i class="bi bi-exclamation-triangle-fill me-2"></i>
+                        {{ session('error') ?? 'Data gagal disimpan. Periksa kembali isian yang ditandai merah.' }}
+                    </div>
+                    <button type="button" class="btn-close btn-close-white me-2 m-auto"
+                            data-bs-dismiss="toast"></button>
+                </div>
+            </div>
+        @endif
+
+    </div>
 
     <div class="app-wrapper" id="appWrapper">
 

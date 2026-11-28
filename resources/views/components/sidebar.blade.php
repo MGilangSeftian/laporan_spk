@@ -1,11 +1,10 @@
-
 <aside class="sidebar">
 
     <div class="sidebar-brand">
         <div class="brand-icon">SPK</div>
 
         <div class="brand-text">
-            <h5>SISTEM Laporan SPK </h5>
+            <h5>Sistem Laporan SPK </h5>
             <small>Bps Ogan Ilir</small>
         </div>
     </div>
@@ -15,28 +14,27 @@
         <div class="menu-label">MENU UTAMA</div>
 
         @if(auth()->user()->role === 'admin')
-
             <a href="{{ route('admin.dashboard') }}"
                class="menu-item {{ request()->routeIs('admin.dashboard') ? 'active' : '' }}">
                 <span class="menu-icon">▦</span>
                 <span>Dashboard</span>
             </a>
-
-            <div class="menu-label mt-4">MANAJEMEN</div>
-
-            <a href="#" class="menu-item">
-                <span class="menu-icon">♙</span>
-                <span>Laporan SPK</span>
-            </a>
-
         @elseif(auth()->user()->role === 'petugas')
-
             <a href="{{ route('petugas.dashboard') }}"
                class="menu-item {{ request()->routeIs('petugas.dashboard') ? 'active' : '' }}">
                 <span class="menu-icon">▦</span>
                 <span>Dashboard</span>
             </a>
+        @endif
 
+        @if(in_array(auth()->user()->role, ['admin', 'petugas']))
+            <div class="menu-label mt-4">MANAJEMEN</div>
+
+            <a href="{{ route('laporan-spk.index') }}"
+               class="menu-item {{ request()->routeIs('laporan-spk.*') ? 'active' : '' }}">
+                <span class="menu-icon">▤</span>
+                <span>Laporan SPK</span>
+            </a>
         @endif
 
     </div>

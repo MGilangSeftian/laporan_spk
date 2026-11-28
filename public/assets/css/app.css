@@ -18,3 +18,34 @@ button,
 input {
     font-family: inherit;
 }
+
+.bi-chevron-right {
+    transition: transform .2s;
+    display: inline-block;
+}
+
+tr[aria-expanded="true"] .bi-chevron-right {
+    transform: rotate(90deg);
+}
+
+/* Baris ringkasan saat detail terbuka */
+tr.row-ringkasan[aria-expanded="true"] > td {
+    background-color: #cfe2ff !important;
+    box-shadow: none !important;
+    font-weight: 600;
+}
+
+tr.row-ringkasan[aria-expanded="true"] > td:first-child {
+    border-left: 4px solid #0d6efd;
+}
+
+/* Area detail di bawahnya */
+tr.row-detail.show > td:first-child {
+    background-color: #cfe2ff;
+    border-left: 4px solid #0d6efd;
+}
+
+tr.row-detail.show > td.p-0 {
+    background-color: #f3f8ff;
+    padding: .5rem !important;
+}

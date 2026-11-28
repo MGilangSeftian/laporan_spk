@@ -128,6 +128,32 @@
     outline: none;
 }
 
+.password-wrapper input::-ms-reveal,
+.password-wrapper input::-ms-clear {
+    display: none;
+}
+
+.password-wrapper input[type="password"] {
+    appearance: none;
+    -webkit-appearance: none;
+}
+
+.password-wrapper .toggle-password {
+    position: absolute;
+    top: 50%;
+    right: 14px;
+    transform: translateY(-50%);
+    z-index: 10;
+    background: transparent;
+    border: none;
+    padding: 5px;
+    cursor: pointer;
+}
+
+.password-wrapper .toggle-password svg {
+    display: block;
+}
+
 
 /* REGISTER PAGE */
 
