@@ -307,4 +307,39 @@ document.addEventListener('DOMContentLoaded', function () {
             sudahKonfirmasi = false;
         });
     }
+
+        // Tutup sidebar di HP 
+    document.addEventListener('click', function (e) {
+        if (
+            window.innerWidth <= 768 &&
+            appWrapper &&
+            appWrapper.classList.contains('sidebar-open') &&
+            !e.target.closest('.sidebar') &&
+            !e.target.closest('#sidebarToggle')
+        ) {
+            appWrapper.classList.remove('sidebar-open');
+        }
+    });
+
+
+      // Popup loading saat login dan register
+    const formAuth = document.querySelector('.login-card form, .register-card form');
+    const loadingAuth = document.getElementById('loadingLogin');
+
+    if (formAuth && loadingAuth) {
+        const btnAuth = formAuth.querySelector('button[type="submit"]');
+
+        formAuth.addEventListener('submit', function () {
+            loadingAuth.classList.add('show');
+            if (btnAuth) btnAuth.disabled = true;
+        });
+
+        // Tutup popup jika pengguna kembali dengan tombol Back
+        window.addEventListener('pageshow', function (e) {
+            if (e.persisted) {
+                loadingAuth.classList.remove('show');
+                if (btnAuth) btnAuth.disabled = false;
+            }
+        });
+    }
 });

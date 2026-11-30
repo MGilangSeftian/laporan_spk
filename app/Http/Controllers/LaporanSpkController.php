@@ -25,8 +25,6 @@ class LaporanSpkController extends Controller
     public function store(Request $request)
     {
         $validated = $request->validate([
-            'nomor_spk' => ['nullable', 'string', 'max:255'],
-            'tanggal_spk' => ['nullable', 'date'],
             'nama' => ['required', 'string', 'max:255'],
             'kegiatan' => ['required', 'string', 'max:255'],
             'volume' => ['required', 'integer', 'min:0'],
@@ -62,8 +60,6 @@ class LaporanSpkController extends Controller
             'harga_satuan' => str_replace('.', '', $request->harga_satuan),
         ]);
         $validated = $request->validate([
-            'nomor_spk' => ['nullable', 'string', 'max:255'],
-            'tanggal_spk' => ['nullable', 'date'],
             'nama' => ['required', 'string', 'max:255'],
             'kegiatan' => ['required', 'string', 'max:255'],
             'volume' => ['required', 'integer', 'min:0'],

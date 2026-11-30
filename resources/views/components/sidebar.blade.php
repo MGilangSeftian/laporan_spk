@@ -16,13 +16,13 @@
         @if(auth()->user()->role === 'admin')
             <a href="{{ route('admin.dashboard') }}"
                class="menu-item {{ request()->routeIs('admin.dashboard') ? 'active' : '' }}">
-                <span class="menu-icon">▦</span>
+                <span class="menu-icon"><i class="bi bi-speedometer2"></i></span>
                 <span>Dashboard</span>
             </a>
         @elseif(auth()->user()->role === 'petugas')
             <a href="{{ route('petugas.dashboard') }}"
                class="menu-item {{ request()->routeIs('petugas.dashboard') ? 'active' : '' }}">
-                <span class="menu-icon">▦</span>
+                <span class="menu-icon"><i class="bi bi-speedometer2"></i></span>
                 <span>Dashboard</span>
             </a>
         @endif
@@ -32,7 +32,7 @@
 
             <a href="{{ route('laporan-spk.index') }}"
                class="menu-item {{ request()->routeIs('laporan-spk.*') ? 'active' : '' }}">
-                <span class="menu-icon">▤</span>
+                <span class="menu-icon"><i class="bi bi-file-earmark-text"></i></span>
                 <span>Laporan SPK</span>
             </a>
         @endif

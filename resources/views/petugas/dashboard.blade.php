@@ -1,30 +1,121 @@
-
 @extends('layouts.master')
 
 @section('title', 'Dashboard Petugas')
 
 @section('content')
 
-<div class="page-heading">
+<div class="page-heading d-flex flex-wrap justify-content-between align-items-center gap-2">
     <div>
         <h4>Dashboard Petugas</h4>
         <p>Selamat datang di Sistem Informasi laporan SPK.</p>
     </div>
+
+    <a href="{{ route('laporan-spk.index') }}" class="btn btn-primary">
+        <i class="bi bi-journal-text me-1"></i>
+        Kelola Laporan SPK
+    </a>
 </div>
 
-<div class="content-card">
+{{-- Kartu ringkasan --}}
+<div class="row g-4">
 
-    <div class="welcome-icon">
-        SPK
+    <div class="col-md-6 col-xl-4">
+        <div class="dashboard-card">
+            <div class="card-icon orange">▣</div>
+            <div>
+                <p>Data Laporan</p>
+                <h3>{{ number_format($totalLaporan, 0, ',', '.') }}</h3>
+                <small>Total laporan SPK</small>
+            </div>
+        </div>
     </div>
 
-    <h4>Selamat Datang, {{ auth()->user()->name }}</h4>
+    <div class="col-md-6 col-xl-4">
+        <div class="dashboard-card">
+            <div class="card-icon blue">Rp</div>
+            <div>
+                <p>Total Nilai SPK</p>
+                <h3>{{ number_format($totalNilai, 0, ',', '.') }}</h3>
+                <small>Seluruh laporan</small>
+            </div>
+        </div>
+    </div>
 
-    <p>
-        Anda berhasil masuk sebagai Petugas laporan SPK.
-        Silakan gunakan sistem sesuai hak akses yang diberikan.
-    </p>
+    <div class="col-md-6 col-xl-4">
+        <div class="dashboard-card">
+            <div class="card-icon orange">!</div>
+            <div>
+                <p>Melebihi Batas</p>
+                <h3 class="{{ $melebihiBatas > 0 ? 'text-danger' : 'text-success' }}">
+                    {{ $melebihiBatas }}
+                </h3>
+                <small>Nama di atas Rp {{ number_format($batas, 0, ',', '.') }}</small>
+            </div>
+        </div>
+    </div>
 
+</div>
+
+{{-- Total per nama --}}
+<div class="content-card mt-4">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h5 class="mb-0">5 Nama Teratas</h5>
+        <a href="{{ route('laporan-spk.index') }}" class="small">Lihat semua</a>
+    </div>
+
+    @forelse($topNama as $nama => $row)
+        @php
+            $persen = min(100, round($row['total'] / $batas * 100));
+            $lebih  = $row['total'] > $batas;
+        @endphp
+        <div class="mb-3">
+            <div class="d-flex justify-content-between">
+                <span class="fw-semibold">{{ $nama }}</span>
+                <span class="fw-semibold {{ $lebih ? 'text-danger' : 'text-success' }}">
+                    Rp {{ number_format($row['total'], 0, ',', '.') }}
+                </span>
+            </div>
+            <div class="progress" style="height: 8px;">
+                <div class="progress-bar {{ $lebih ? 'bg-danger' : 'bg-success' }}"
+                     style="width: {{ $persen }}%"></div>
+            </div>
+            <small class="text-muted">{{ $row['jumlah'] }} data &middot; {{ $persen }}% dari batas</small>
+        </div>
+    @empty
+        <p class="text-muted mb-0">Belum ada data.</p>
+    @endforelse
+</div>
+
+{{-- Laporan terbaru --}}
+<div class="content-card mt-4">
+    <h5 class="mb-3">Laporan Terbaru</h5>
+
+    <div class="table-responsive">
+        <table class="table table-sm table-hover align-middle mb-0">
+            <thead class="table-light">
+                <tr>
+                    <th>Nama</th>
+                    <th>Kegiatan</th>
+                    <th class="text-end">Total</th>
+                </tr>
+            </thead>
+            <tbody>
+                @forelse($laporanTerbaru as $l)
+                    <tr>
+                        <td>{{ $l->nama }}</td>
+                        <td>{{ $l->kegiatan }}</td>
+                        <td class="text-end fw-semibold">
+                            Rp {{ number_format($l->volume * $l->harga_satuan, 0, ',', '.') }}
+                        </td>
+                    </tr>
+                @empty
+                    <tr>
+                        <td colspan="5" class="text-center text-muted py-3">Belum ada laporan.</td>
+                    </tr>
+                @endforelse
+            </tbody>
+        </table>
+    </div>
 </div>
 
 @endsection

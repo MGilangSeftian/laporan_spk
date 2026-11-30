@@ -7,7 +7,7 @@
 <div class="container-fluid">
 
     {{-- Header halaman --}}
-    <div class="d-flex justify-content-between align-items-center mb-4">
+    <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4">
         <div>
             <h4 class="fw-bold mb-1">Data Laporan SPK</h4>
             <p class="text-muted mb-0">
@@ -79,7 +79,7 @@
                     <input type="text"
                            id="searchSPK"
                            class="form-control"
-                           placeholder="Cari nama, kegiatan, atau nomor SPK..."
+                           placeholder="Cari nama, kegiatan..."
                            autocomplete="off">
                 </div>
             </div>
@@ -157,11 +157,10 @@
                             <tr class="row-detail collapse" id="{{ $key }}">
                                 <td></td>
                                 <td colspan="4" class="p-0">
+                                    <div class="table-responsive">
                                     <table class="table table-sm table-bordered mb-0">
                                         <thead class="table-light text-center">
                                             <tr>
-                                                <th>Nomor SPK</th>
-                                                <th>Tanggal</th>
                                                 <th>{{ $cfg['otherLabel'] }}</th>
                                                 <th>Volume</th>
                                                 <th>Harga Satuan</th>
@@ -173,12 +172,6 @@
                                         <tbody>
                                         @foreach($items as $laporan)
                                             <tr class="item-detail">
-                                                <td>{{ $laporan->nomor_spk ?? '-' }}</td>
-                                                <td class="text-center">
-                                                    {{ $laporan->tanggal_spk
-                                                        ? \Carbon\Carbon::parse($laporan->tanggal_spk)->format('d-m-Y')
-                                                        : '-' }}
-                                                </td>
                                                 <td>{{ $laporan->{$cfg['other']} }}</td>
                                                 <td class="text-end">{{ number_format($laporan->volume, 0, ',', '.') }}</td>
                                                 <td class="text-end">Rp {{ number_format($laporan->harga_satuan, 0, ',', '.') }}</td>
@@ -206,6 +199,7 @@
                                         @endforeach
                                         </tbody>
                                     </table>
+                                    </div>
                                 </td>
                             </tr>
                         @empty
@@ -245,7 +239,7 @@
 </div>
 
 
-{{-- ================= Modal Edit & Hapus (di luar tabel) ================= --}}
+{{-- ================= Modal Edit & Hapus  ================= --}}
 @foreach($laporanSpks as $laporan)
 
     {{-- Modal Konfirmasi Hapus --}}
@@ -289,7 +283,7 @@
 
     {{-- Modal Edit Laporan SPK --}}
     <div class="modal fade" id="modalEditSPK{{ $laporan->id }}" tabindex="-1" aria-hidden="true">
-        <div class="modal-dialog modal-lg modal-dialog-centered">
+        <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
             <div class="modal-content border-0 shadow">
 
                 <div class="modal-header">
@@ -305,29 +299,6 @@
                     @method('PUT')
 
                     <div class="modal-body">
-
-                        <h6 class="text-primary fw-bold mb-3">Informasi SPK</h6>
-
-                        <div class="row">
-                            <div class="col-md-6 mb-3">
-                                <label class="form-label">Nomor SPK</label>
-                                <input type="text"
-                                       name="nomor_spk"
-                                       class="form-control"
-                                       value="{{ $laporan->nomor_spk }}"
-                                       placeholder="Masukkan nomor SPK">
-                            </div>
-
-                            <div class="col-md-6 mb-3">
-                                <label class="form-label">Tanggal SPK</label>
-                                <input type="date"
-                                       name="tanggal_spk"
-                                       class="form-control"
-                                       value="{{ $laporan->tanggal_spk }}">
-                            </div>
-                        </div>
-
-                        <hr>
 
                         <h6 class="text-primary fw-bold mb-3">Data Pekerjaan</h6>
 
@@ -437,7 +408,7 @@
 <div class="modal fade" id="modalTambahSPK" tabindex="-1"
      aria-labelledby="modalTambahSPKLabel" aria-hidden="true">
 
-    <div class="modal-dialog modal-lg modal-dialog-centered">
+    <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
 
         <div class="modal-content border-0 shadow">
 
@@ -459,26 +430,6 @@
 
                 <div class="modal-body">
 
-                    <h6 class="text-primary fw-bold mb-3">Informasi SPK</h6>
-
-                    <div class="row">
-                        <div class="col-md-6 mb-3">
-                            <label class="form-label">Nomor SPK</label>
-                            <input type="text" name="nomor_spk"
-                                   class="form-control"
-                                   value="{{ old('nomor_spk') }}"
-                                   placeholder="Masukkan nomor SPK">
-                        </div>
-
-                        <div class="col-md-6 mb-3">
-                            <label class="form-label">Tanggal SPK</label>
-                            <input type="date" name="tanggal_spk"
-                                   class="form-control"
-                                   value="{{ old('tanggal_spk') }}">
-                        </div>
-                    </div>
-
-                    <hr>
 
                     <h6 class="text-primary fw-bold mb-3">Data Pekerjaan</h6>
 
@@ -602,9 +553,10 @@
     </div>
 </div>
 
-<script> window.validasiSPKGagal = {{ $errors->any() ? 'true' : 'false' }};</script>
-
+@push('scripts')
 <script>
+    window.validasiSPKGagal = {{ $errors->any() ? 'true' : 'false' }};
+
     window.batasSPK = {{ $batas }};
     window.totalPerNama = @json(
         $laporanSpks
@@ -612,5 +564,6 @@
             ->map(fn ($g) => $g->sum(fn ($i) => $i->volume * $i->harga_satuan))
     );
 </script>
+@endpush
 
 @endsection

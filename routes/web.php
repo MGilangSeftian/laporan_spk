@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\AuthController;
+use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\LaporanSpkController;
 use App\Http\Controllers\RegisterController;
 use Illuminate\Support\Facades\Route;
@@ -34,9 +35,8 @@ Route::post('/logout', [AuthController::class, 'logout'])
 // Dashboard Admin
 Route::middleware(['auth', 'role:admin'])->group(function () {
 
-    Route::get('/admin/dashboard', function () {
-        return view('admin.dashboard');
-    })->name('admin.dashboard');
+    Route::get('/admin/dashboard', [DashboardController::class, 'admin'])
+        ->name('admin.dashboard');
 
 });
 
@@ -45,9 +45,8 @@ Route::middleware(['auth', 'role:admin'])->group(function () {
 // Dashboard Petugas
 Route::middleware(['auth', 'role:petugas'])->group(function () {
 
-    Route::get('/petugas/dashboard', function () {
-        return view('petugas.dashboard');
-    })->name('petugas.dashboard');
+    Route::get('/petugas/dashboard', [DashboardController::class, 'petugas'])
+    ->name('petugas.dashboard');
 
 });
 

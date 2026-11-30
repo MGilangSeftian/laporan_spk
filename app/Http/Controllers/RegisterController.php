@@ -27,6 +27,7 @@ class RegisterController extends Controller
             'username.alpha_dash' => 'Username hanya boleh menggunakan huruf, angka, tanda hubung, dan garis bawah.',
             'email.email' => 'Format email tidak valid.',
             'email.unique' => 'Email sudah digunakan.',
+            'password.required' => 'Password wajib diisi.',
             'password.min' => 'Password minimal 8 karakter.',
             'password.confirmed' => 'Konfirmasi password tidak sesuai.',
         ]);

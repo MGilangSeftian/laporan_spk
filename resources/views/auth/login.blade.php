@@ -106,4 +106,13 @@
 
 </div>
 
+
+<div class="loading-overlay" id="loadingLogin" role="status" aria-live="polite">
+    <div class="loading-box">
+        <div class="loading-spinner" aria-hidden="true"></div>
+        <h4>Memproses login</h4>
+        <p>Mohon tunggu, Anda sedang diarahkan ke sistem.</p>
+    </div>
+</div>
+
 @endsection

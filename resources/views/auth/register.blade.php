@@ -33,7 +33,7 @@
             </div>
         @endif
 
-        <form action="{{ route('register.process') }}" method="POST">
+        <form action="{{ route('register.process') }}" method="POST" novalidate>
 
             @csrf
 
@@ -64,7 +64,7 @@
             </div>
 
             <div class="mb-3">
-                <label class="form-label">Email (Opsional)</label>
+                <label class="form-label">Email </label>
 
                 <input
                     type="email"
@@ -150,6 +150,14 @@
 
     </div>
 
+</div>
+
+<div class="loading-overlay" id="loadingLogin" role="status" aria-live="polite">
+    <div class="loading-box">
+        <div class="loading-spinner" aria-hidden="true"></div>
+        <h4>Memproses pendaftaran</h4>
+        <p>Mohon tunggu, akun Anda sedang dibuat.</p>
+    </div>
 </div>
 
 @endsection
