@@ -9,12 +9,13 @@ class LaporanSpk extends Model
     protected $table = 'laporan_spks';
 
     protected $fillable = [
-        'nomor_spk',
-        'tanggal_spk',
         'nama',
+        'kecamatan',
         'kegiatan',
         'volume',
         'harga_satuan',
         'satuan',
+        'bulan',
+        'tahun',
     ];
 }

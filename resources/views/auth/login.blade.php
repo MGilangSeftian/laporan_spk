@@ -11,10 +11,10 @@
         <div class="login-header">
 
             <div class="login-logo">
-                SPK
+                B-MAX BPS
             </div>
 
-            <h3>Sistem informasi Laporan SPK</h3>
+            <h4>BPS Maxsimum Monitoring Sistem</h4>
 
             <p>
                 Silakan login untuk melanjutkan
@@ -99,7 +99,7 @@
         </div>
 
         <div class="login-footer">
-            Sistem Informasi Laporan SPK
+            Sistem Monitoring Biaya Maksimal
         </div>
 
     </div>

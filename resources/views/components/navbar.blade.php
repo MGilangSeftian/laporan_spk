@@ -1,4 +1,3 @@
-
 <nav class="top-navbar">
 
     <div class="navbar-left">
@@ -7,8 +6,8 @@
         </button>
 
         <div>
-            <h6>Sistem Informasi Laporan SPK</h6>
-            <small>Selamat datang di Sistem Informasi Laporan SPK</small>
+            <h6>BPS Maxsimum Monitoring Sistem</h6>
+            <small>Selamat datang di BPS Maxsimum Monitoring Sistem</small>
         </div>
     </div>
 

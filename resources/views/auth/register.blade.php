@@ -12,13 +12,13 @@
         <div class="login-header">
 
             <div class="login-logo">
-                SPK
+                B-MAX BPS
             </div>
 
-            <h3>Buat Akun Baru</h3>
+            <h4>Buat Akun Baru</h4>
 
             <p>
-                Daftarkan akun untuk mengakses Sistem Informasi Laporan SPK.
+                Daftarkan akun untuk mengakses BPS Maximum Monitoring Sistem.
             </p>
 
         </div>

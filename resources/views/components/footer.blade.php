@@ -1,7 +1,7 @@
 
 <footer class="footer">
     <span>
-        © {{ date('Y') }} Sistem Informasi Laporan SPK.
+        © {{ date('Y') }} BPS Maxsimum Monitoring Sistem. 
         All rights reserved.
     </span>
 </footer>

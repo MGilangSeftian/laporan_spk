@@ -10,7 +10,7 @@ class DashboardController extends Controller
 {
      public function admin()
     {
-        $batas = 3400000; // samakan dengan $batas di index.blade.php
+        $batas = 3405000; // samakan dengan $batas di index.blade.php
 
         $laporan = LaporanSpk::all();
 
@@ -41,7 +41,7 @@ class DashboardController extends Controller
 
         public function petugas()
     {
-        $batas = 3400000; 
+        $batas = 3405000; 
         $laporan = LaporanSpk::all();
 
         // Rekap total per nama (diurutkan dari terbesar)

@@ -1,4 +1,3 @@
-
 * {
     box-sizing: border-box;
 }
@@ -92,5 +91,669 @@ tr.row-detail.show > td.p-0 {
         align-self: flex-start;
         overflow-y: auto;
         flex-shrink: 0;
+    }
+}
+
+/* Modal Edit SPK */
+.modal-edit-spk {
+    margin: 0.5rem auto;
+    max-height: calc(100vh - 1rem);
+}
+
+.modal-edit-spk .modal-content {
+    max-height: calc(100vh - 1rem);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+/* Header tetap terlihat */
+.modal-edit-spk .modal-header {
+    flex-shrink: 0;
+}
+
+/* Form mengisi ruang modal */
+.modal-edit-spk form {
+    display: flex;
+    flex-direction: column;
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow: hidden;
+}
+
+/* Isi modal bisa di-scroll */
+.modal-edit-spk .modal-body {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow-y: auto;
+}
+
+/* Footer dan tombol tetap terlihat */
+.modal-edit-spk .modal-footer {
+    flex-shrink: 0;
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+    background: #f8fafc;
+    border-top: 1px solid #edf0f4;
+}
+
+/* Huruf kapital khusus tabel Laporan SPK */
+.table {
+    text-transform: uppercase;
+}
+
+//Tampilan Modal Tambah Laporan B-MAX
+#modalTambahSPK .modal-content {
+    border-radius: 16px;
+    overflow: hidden;
+}
+
+#modalTambahSPK .modal-header {
+    background: linear-gradient(135deg, #0d6efd, #084298);
+    color: white;
+    padding: 20px 24px;
+}
+
+#modalTambahSPK .modal-header .text-muted {
+    color: rgba(255,255,255,.8) !important;
+}
+
+#modalTambahSPK .modal-header .btn-close {
+    filter: brightness(0) invert(1);
+}
+
+#modalTambahSPK .modal-body {
+    background: #f8fafc;
+    padding: 24px;
+}
+
+#modalTambahSPK .card {
+    border: 1px solid #e5e7eb !important;
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(0,0,0,.035);
+}
+
+#modalTambahSPK .card-body {
+    padding: 20px;
+}
+
+#modalTambahSPK .section-title {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 700;
+    color: #1e293b;
+    margin-bottom: 8px;
+}
+
+#modalTambahSPK .step-number {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 30px;
+    height: 30px;
+    min-width: 30px;
+    border-radius: 9px;
+    background: #eaf2ff;
+    color: #0d6efd;
+    font-weight: 700;
+    font-size: 14px;
+}
+
+#modalTambahSPK .form-label {
+    color: #334155;
+    font-size: 14px;
+}
+
+#modalTambahSPK .form-control,
+#modalTambahSPK .form-select {
+    border-radius: 8px;
+    padding: 10px 12px;
+}
+
+#modalTambahSPK .table {
+    font-size: 13px;
+    margin-bottom: 0;
+}
+
+#modalTambahSPK .table thead th {
+    white-space: nowrap;
+    vertical-align: middle;
+    background: #edf3fa;
+    color: #334155;
+    padding: 11px 10px;
+}
+
+#modalTambahSPK .table tbody td {
+    padding: 9px 10px;
+}
+
+#modalTambahSPK .modal-footer {
+    background: #fff;
+    padding: 16px 24px;
+}
+
+#modalTambahSPK .btn {
+    border-radius: 8px;
+    font-weight: 600;
+}
+
+#modalTambahSPK .info-guide {
+    background: #edf5ff;
+    border: 1px solid #cfe2ff;
+    border-radius: 12px;
+    padding: 18px;
+}
+
+#modalTambahSPK .guide-list li {
+    margin-bottom: 8px;
+    color: #334155;
+}
+
+#modalTambahSPK .guide-list li:last-child {
+    margin-bottom: 0;
+}
+
+
+/* =========================================
+   B-MAX BPS - DASHBOARD LAPORAN
+========================================= */
+
+#bmaxDashboard {
+    color: #1e293b;
+}
+
+/* Header halaman */
+#bmaxDashboard .dashboard-heading h4 {
+    font-size: 23px;
+    font-weight: 750;
+    letter-spacing: -.4px;
+    color: #172554;
+}
+
+#bmaxDashboard .dashboard-heading p {
+    font-size: 13px;
+    color: #64748b;
+}
+
+#bmaxDashboard .btn {
+    border-radius: 8px;
+    font-weight: 600;
+    padding: 9px 15px;
+}
+
+#bmaxDashboard .btn-primary {
+    background: #1769d2;
+    border-color: #1769d2;
+}
+
+#bmaxDashboard .btn-primary:hover {
+    background: #0d52ad;
+    border-color: #0d52ad;
+}
+
+/* Kartu utama */
+#bmaxDashboard > .card {
+    border: 1px solid #e8edf4 !important;
+    border-radius: 13px;
+    box-shadow: 0 4px 18px rgba(15, 23, 42, .045) !important;
+}
+
+#bmaxDashboard > .card > .card-body {
+    padding: 24px;
+}
+
+/* Judul daftar */
+#bmaxDashboard .list-heading {
+    font-size: 17px;
+    font-weight: 750;
+    color: #1e293b;
+}
+
+#bmaxDashboard .total-data {
+    padding: 7px 13px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+/* Filter */
+#bmaxDashboard .filter-panel {
+    background: #f8fafc;
+    border: 1px solid #e8edf4;
+    border-radius: 10px;
+    padding: 16px;
+}
+
+#bmaxDashboard .form-label {
+    font-size: 13px;
+    font-weight: 650;
+    color: #475569;
+    margin-bottom: 6px;
+}
+
+#bmaxDashboard .form-select,
+#bmaxDashboard .form-control,
+#bmaxDashboard .input-group-text {
+    min-height: 40px;
+    border-color: #dce3ed;
+    font-size: 13px;
+}
+
+#bmaxDashboard .form-select:focus,
+#bmaxDashboard .form-control:focus {
+    border-color: #86b7fe;
+    box-shadow: 0 0 0 .2rem rgba(13, 110, 253, .10);
+}
+
+#bmaxDashboard .input-group-text {
+    background: #f1f5f9;
+    color: #64748b;
+}
+
+/* Tab */
+#bmaxDashboard .nav-tabs {
+    border-bottom: 1px solid #e2e8f0;
+    gap: 5px;
+}
+
+#bmaxDashboard .nav-tabs .nav-link {
+    color: #64748b;
+    font-size: 13px;
+    font-weight: 650;
+    padding: 11px 18px;
+    border: 0;
+    border-bottom: 3px solid transparent;
+    border-radius: 7px 7px 0 0;
+}
+
+#bmaxDashboard .nav-tabs .nav-link:hover {
+    color: #1769d2;
+    background: #f1f6ff;
+}
+
+#bmaxDashboard .nav-tabs .nav-link.active {
+    color: #1769d2;
+    background: #f1f6ff;
+    border-bottom: 3px solid #1769d2;
+}
+
+/* Tabel utama */
+#bmaxDashboard .table-responsive {
+    border-radius: 8px;
+}
+
+#bmaxDashboard .table {
+    font-size: 12px;
+    margin-bottom: 0;
+    text-transform: uppercase;
+}
+
+#bmaxDashboard .table thead th {
+    background: #f1f5f9;
+    color: #334155;
+    font-weight: 750;
+    font-size: 11px;
+    letter-spacing: .35px;
+    padding: 13px 12px;
+    white-space: nowrap;
+    border-color: #e2e8f0;
+}
+
+#bmaxDashboard .table tbody td {
+    padding: 11px 12px;
+    border-color: #e9eef5;
+    vertical-align: middle;
+}
+
+#bmaxDashboard .table-hover tbody tr:hover {
+    background-color: #f5f9ff;
+}
+
+/* Baris ringkasan */
+#bmaxDashboard .row-ringkasan {
+    background: #f8fafc;
+    transition: background .2s ease;
+}
+
+#bmaxDashboard .row-ringkasan:hover {
+    background: #edf4ff !important;
+}
+
+#bmaxDashboard .row-ringkasan td {
+    font-size: 12px;
+}
+
+#bmaxDashboard .row-ringkasan strong {
+    color: #1e293b;
+    font-size: 12px;
+}
+
+#bmaxDashboard .row-ringkasan .badge {
+    font-size: 10px;
+    font-weight: 650;
+    padding: 5px 8px;
+    text-transform: none;
+}
+
+/* Tabel detail */
+#bmaxDashboard .row-detail {
+    background: #fff;
+}
+
+#bmaxDashboard .row-detail > td {
+    padding: 0 !important;
+}
+
+#bmaxDashboard .row-detail .table {
+    background: #fff;
+}
+
+#bmaxDashboard .row-detail .table thead th {
+    background: #eaf2fc;
+}
+
+#bmaxDashboard .row-detail .item-detail:hover {
+    background: #f8fbff;
+}
+
+/* Tombol aksi */
+#bmaxDashboard .item-detail .btn {
+    width: 31px;
+    height: 30px;
+    padding: 3px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 6px;
+}
+
+#bmaxDashboard .item-detail .btn-warning {
+    background: #fff4d6;
+    border-color: #ffe2a0;
+    color: #9a6700;
+}
+
+#bmaxDashboard .item-detail .btn-danger {
+    background: #feecec;
+    border-color: #fecaca;
+    color: #dc2626;
+}
+
+/* Pagination */
+#bmaxDashboard .pagination {
+    gap: 4px;
+}
+
+#bmaxDashboard .pagination .page-link {
+    border-radius: 6px !important;
+    border-color: #e2e8f0;
+    color: #475569;
+    font-size: 12px;
+    min-width: 30px;
+    text-align: center;
+}
+
+#bmaxDashboard .pagination .page-item.active .page-link {
+    background: #1769d2;
+    border-color: #1769d2;
+    color: #fff;
+}
+
+#bmaxDashboard .info-halaman {
+    font-size: 12px;
+}
+
+/* Tampilan HP */
+@media (max-width: 767px) {
+    #bmaxDashboard > .card > .card-body {
+        padding: 15px;
+    }
+
+    #bmaxDashboard .dashboard-heading h4 {
+        font-size: 19px;
+    }
+
+    #bmaxDashboard .filter-panel {
+        padding: 12px;
+    }
+
+    #bmaxDashboard .nav-tabs .nav-link {
+        padding: 9px 12px;
+        font-size: 12px;
+    }
+
+    #bmaxDashboard .table {
+        min-width: 600px;
+    }
+}
+
+
+/* =====================================
+   B-MAX BPS - MASTER PETUGAS
+===================================== */
+
+#masterPetugasPage {
+    color: #1e293b;
+}
+
+/* Header */
+#masterPetugasPage .page-heading h4 {
+    font-size: 23px;
+    font-weight: 750;
+    color: #172554;
+    letter-spacing: -.4px;
+}
+
+#masterPetugasPage .page-heading p {
+    font-size: 13px;
+    color: #64748b;
+}
+
+/* Badge statistik */
+#masterPetugasPage .stat-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 10px 15px;
+    border-radius: 9px;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+/* Card */
+#masterPetugasPage .card {
+    border: 1px solid #e8edf4 !important;
+    border-radius: 13px;
+    box-shadow: 0 4px 18px rgba(15, 23, 42, .045) !important;
+    overflow: hidden;
+}
+
+#masterPetugasPage .card-header {
+    padding: 17px 21px;
+    border-bottom: 1px solid #edf0f5;
+}
+
+#masterPetugasPage .card-header h6 {
+    color: #1e293b;
+    font-size: 15px;
+    font-weight: 750;
+}
+
+#masterPetugasPage .card-body {
+    padding: 21px;
+}
+
+/* Upload area */
+#masterPetugasPage .upload-area {
+    background: #f8fafc;
+    border: 1px dashed #b9c9df;
+    border-radius: 11px;
+    padding: 20px;
+}
+
+#masterPetugasPage .upload-icon {
+    width: 48px;
+    height: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #e7f6ed;
+    color: #198754;
+    border-radius: 11px;
+    font-size: 23px;
+}
+
+#masterPetugasPage .form-label {
+    color: #334155;
+    font-size: 13px;
+    font-weight: 650;
+}
+
+#masterPetugasPage .form-control,
+#masterPetugasPage .input-group-text,
+#masterPetugasPage .form-select {
+    min-height: 40px;
+    border-color: #dce3ed;
+    font-size: 13px;
+}
+
+#masterPetugasPage .form-control:focus,
+#masterPetugasPage .form-select:focus {
+    border-color: #86b7fe;
+    box-shadow: 0 0 0 .2rem rgba(13, 110, 253, .10);
+}
+
+/* Tombol */
+#masterPetugasPage .btn {
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 650;
+    padding: 9px 14px;
+}
+
+#masterPetugasPage .btn-success {
+    background: #198754;
+}
+
+#masterPetugasPage .btn-danger {
+    background: #dc3545;
+}
+
+/* Toolbar tabel */
+#masterPetugasPage .table-toolbar {
+    margin-bottom: 17px;
+}
+
+/* Tabel */
+#masterPetugasPage .table-responsive {
+    border-radius: 9px;
+}
+
+#masterPetugasPage .table {
+    font-size: 13px;
+    margin-bottom: 0;
+}
+
+#masterPetugasPage .table thead th {
+    background: #f1f5f9;
+    color: #334155;
+    font-size: 11px;
+    font-weight: 750;
+    letter-spacing: .35px;
+    padding: 13px 14px;
+    white-space: nowrap;
+    border-color: #e2e8f0;
+}
+
+#masterPetugasPage .table tbody td {
+    padding: 12px 14px;
+    border-color: #e9eef5;
+    vertical-align: middle;
+}
+
+#masterPetugasPage .table-hover tbody tr:hover {
+    background: #f5f9ff;
+}
+
+#masterPetugasPage .baris-master td:nth-child(2) {
+    font-weight: 650;
+    color: #1e293b;
+}
+
+#masterPetugasPage .baris-master td:nth-child(3) {
+    color: #64748b;
+}
+
+/* Tombol hapus per baris */
+#masterPetugasPage .baris-master .btn {
+    width: 32px;
+    height: 32px;
+    padding: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Pagination */
+#masterPetugasPage .pagination {
+    gap: 4px;
+}
+
+#masterPetugasPage .pagination .page-link {
+    border-radius: 6px !important;
+    border-color: #e2e8f0;
+    color: #475569;
+    font-size: 12px;
+    min-width: 30px;
+    text-align: center;
+}
+
+#masterPetugasPage .pagination .page-item.active .page-link {
+    background: #1769d2;
+    border-color: #1769d2;
+    color: #fff;
+}
+
+#masterPetugasPage #infoMaster {
+    font-size: 12px;
+}
+
+/* Modal */
+#modalHapusMaster .modal-content,
+#modalHapusSemuaMaster .modal-content {
+    border: 0;
+    border-radius: 13px;
+    overflow: hidden;
+}
+
+#modalHapusMaster .modal-header,
+#modalHapusSemuaMaster .modal-header {
+    background: #f8fafc;
+    border-bottom: 1px solid #edf0f5;
+}
+
+#modalHapusMaster .modal-footer,
+#modalHapusSemuaMaster .modal-footer {
+    border-top: 1px solid #edf0f5;
+}
+
+/* Mobile */
+@media (max-width: 767px) {
+    #masterPetugasPage .page-heading h4 {
+        font-size: 20px;
+    }
+
+    #masterPetugasPage .card-body {
+        padding: 15px;
+    }
+
+    #masterPetugasPage .card-header {
+        padding: 14px 15px;
+    }
+
+    #masterPetugasPage .stat-badge {
+        padding: 8px 11px;
     }
 }

@@ -1,10 +1,13 @@
 <aside class="sidebar">
 
     <div class="sidebar-brand">
-        <div class="brand-icon">SPK</div>
+        <div class="brand-icon">
+            <span class="brand-icon-main">B-MAX</span>
+            <span class="brand-icon-sub">BPS</span>
+        </div>
 
         <div class="brand-text">
-            <h5>Sistem Laporan SPK </h5>
+            <h5>BPS Maxsimum Monitoring Sistem</h5>
             <small>Bps Ogan Ilir</small>
         </div>
     </div>
@@ -29,7 +32,7 @@
 
         @if(in_array(auth()->user()->role, ['admin', 'petugas']))
             <div class="menu-label mt-4">MANAJEMEN</div>
-
+            
             <a href="{{ route('laporan-spk.index') }}"
                class="menu-item {{ request()->routeIs('laporan-spk.*') ? 'active' : '' }}">
                 <span class="menu-icon"><i class="bi bi-file-earmark-text"></i></span>
@@ -40,7 +43,7 @@
     </div>
 
     <div class="sidebar-bottom">
-        <small>© {{ date('Y') }} Sistem Tata Usaha</small>
+        <small>© {{ date('Y') }} BPS Maxsimum Monitoring Sistem</small>
     </div>
 
 </aside>

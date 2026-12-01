@@ -3,6 +3,7 @@
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\LaporanSpkController;
+use App\Http\Controllers\MasterPetugasController;
 use App\Http\Controllers\RegisterController;
 use Illuminate\Support\Facades\Route;
 
@@ -38,6 +39,20 @@ Route::middleware(['auth', 'role:admin'])->group(function () {
     Route::get('/admin/dashboard', [DashboardController::class, 'admin'])
         ->name('admin.dashboard');
 
+    // Master Petugas
+    Route::get('/master-petugas', [MasterPetugasController::class, 'index'])
+        ->name('master-petugas.index');
+
+    Route::post('/master-petugas/import', [MasterPetugasController::class, 'import'])
+        ->name('master-petugas.import');
+
+    // Hapus semua harus sebelum route parameter
+    Route::delete('/master-petugas/hapus-semua', [MasterPetugasController::class, 'destroyAll'])
+        ->name('master-petugas.destroyAll');
+
+    // Hapus satu data
+    Route::delete('/master-petugas/{masterPetugas}', [MasterPetugasController::class, 'destroy'])
+        ->name('master-petugas.destroy');
 });
 
 
@@ -47,6 +62,15 @@ Route::middleware(['auth', 'role:petugas'])->group(function () {
 
     Route::get('/petugas/dashboard', [DashboardController::class, 'petugas'])
     ->name('petugas.dashboard');
+
+    Route::get('/laporan-spk/download-template', [LaporanSpkController::class, 'downloadTemplate'])
+        ->name('laporan-spk.download-template');
+
+    Route::post('/laporan-spk/preview', [LaporanSpkController::class, 'preview'])
+        ->name('laporan-spk.preview');
+
+    Route::post('/laporan-spk/store-excel', [LaporanSpkController::class, 'storeExcel'])
+        ->name('laporan-spk.store-excel');
 
 });
 
