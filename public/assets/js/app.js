@@ -551,7 +551,11 @@ document.addEventListener('DOMContentLoaded', function () {
         const file = inputFile.files[0];
 
         if (!file) {
-            alert('Silakan pilih file Excel terlebih dahulu.');
+            popupBMAX(
+                'warning',
+                'File Excel Belum Dipilih!',
+                'Silakan pilih file Excel terlebih dahulu sebelum melakukan pemeriksaan.'
+            );
             return;
         }
 
@@ -814,4 +818,48 @@ document.addEventListener('DOMContentLoaded', function () {
             alert(text);
         }
     }
+
+    // warning jika form import master dikirim tanpa file dipilih
+
+    const form = document.getElementById('formImportMaster');
+    const fileInput = document.getElementById('fileMaster');
+
+    if (form && fileInput) {
+        form.addEventListener('submit', function (e) {
+
+            if (!fileInput.files.length) {
+                e.preventDefault();
+
+                popupBMAX(
+                    'warning',
+                    'File Belum Dipilih!',
+                    'Silakan pilih file Excel terlebih dahulu.'
+                );
+            }
+
+        });
+    }
+
+    // warning jika klik periksa file excel laporan spk tanpa memilih file
+    const btnPeriksa = document.getElementById('btnPreviewSPK');
+    const fileExcel = document.getElementById('fileExcelSPK');
+
+    btnPeriksa.addEventListener('click', function (e) {
+
+        if (!fileExcel.files.length) {
+            e.preventDefault();
+            e.stopImmediatePropagation();
+
+            Swal.fire({
+                icon: 'warning',
+                title: 'File Excel Belum Dipilih!',
+                text: 'Silakan pilih file Excel terlebih dahulu sebelum melakukan pemeriksaan.',
+                confirmButtonText: 'Mengerti',
+                confirmButtonColor: '#0d6efd'
+            });
+
+        }
+
+    }, true);
+
 });

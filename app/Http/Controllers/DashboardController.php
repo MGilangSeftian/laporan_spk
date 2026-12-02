@@ -8,55 +8,145 @@ use Illuminate\Http\Request;
 
 class DashboardController extends Controller
 {
-     public function admin()
+    public function admin(Request $request)
     {
-        $batas = 3405000; // samakan dengan $batas di index.blade.php
+        $batas = 3405000;
 
-        $laporan = LaporanSpk::all();
+        // Filter bulan dan tahun
+        $bulanTerpilih = $request->bulan
+            ?? now()->locale('id')->translatedFormat('F');
 
-        // Rekap total per nama (diurutkan dari terbesar)
-        $perNama = $laporan->groupBy('nama')->map(fn ($g) => [
-            'jumlah' => $g->count(),
-            'total'  => $g->sum(fn ($i) => $i->volume * $i->harga_satuan),
-        ])->sortByDesc('total');
+        $tahunTerpilih = $request->tahun ?? now()->year;
 
-        // Rekap total per kegiatan (diurutkan dari terbesar)
-        $perKegiatan = $laporan->groupBy('kegiatan')->map(fn ($g) => [
-            'jumlah' => $g->count(),
-            'volume' => $g->sum('volume'),
-            'total'  => $g->sum(fn ($i) => $i->volume * $i->harga_satuan),
-        ])->sortByDesc('total');
+        // Ambil laporan sesuai periode
+        $laporan = LaporanSpk::query()
+            ->where('bulan', $bulanTerpilih)
+            ->where('tahun', $tahunTerpilih)
+            ->get();
+
+        // Rekap per nama dan kecamatan
+        $perNama = $laporan->groupBy(function ($item) {
+            $nama = mb_strtolower(trim($item->nama));
+            $kecamatan = mb_strtolower(trim($item->kecamatan));
+
+            return $nama . '|' . $kecamatan;
+        })->map(function ($group) {
+            return [
+                'nama' => $group->first()->nama,
+                'kecamatan' => $group->first()->kecamatan,
+                'jumlah' => $group->count(),
+                'total' => $group->sum(
+                    fn ($item) => $item->volume * $item->harga_satuan
+                ),
+            ];
+        })->sortByDesc('total');
+
+        // Rekap per kegiatan, tidak dibedakan berdasarkan kecamatan
+        $perKegiatan = $laporan->groupBy(function ($item) {
+            $kegiatan = str_replace("\xc2\xa0", ' ', (string) $item->kegiatan);
+            $kegiatan = preg_replace('/\s+/u', ' ', trim($kegiatan));
+
+            return mb_strtolower($kegiatan);
+        })->map(function ($group) {
+            return [
+                'kegiatan' => $group->first()->kegiatan,
+                'jumlah' => $group->count(),
+                'volume' => $group->sum('volume'),
+                'total' => $group->sum(
+                    fn ($item) => $item->volume * $item->harga_satuan
+                ),
+            ];
+        })->sortByDesc('total');
 
         return view('admin.dashboard', [
-            'batas'          => $batas,
-            'totalPengguna'  => User::count(),
-            'totalLaporan'   => $laporan->count(),
-            'totalNilai'     => $laporan->sum(fn ($i) => $i->volume * $i->harga_satuan),
-            'melebihiBatas'  => $perNama->filter(fn ($n) => $n['total'] > $batas)->count(),
-            'topNama'        => $perNama->take(5),
-            'topKegiatan'    => $perKegiatan->take(5),
-            'laporanTerbaru' => LaporanSpk::latest()->take(5)->get(),
+            'batas' => $batas,
+
+            // Ringkasan
+            'totalPengguna' => User::count(),
+            'totalPetugas' => User::where('role', 'petugas')->count(),
+            'totalLaporan' => $laporan->count(),
+
+            'totalNilai' => $laporan->sum(
+                fn ($item) => $item->volume * $item->harga_satuan
+            ),
+
+            'melebihiBatas' => $perNama
+                ->filter(fn ($item) => $item['total'] > $batas)
+                ->count(),
+
+            // Data grafik dan tabel
+            'topNama' => $perNama->take(5),
+            'topKegiatan' => $perKegiatan->take(5),
+            'laporanTerbaru' => $laporan->sortByDesc('created_at')->take(5),
+
+            // Filter periode
+            'bulanTerpilih' => $bulanTerpilih,
+            'tahunTerpilih' => $tahunTerpilih,
         ]);
     }
 
-        public function petugas()
-    {
-        $batas = 3405000; 
-        $laporan = LaporanSpk::all();
 
-        // Rekap total per nama (diurutkan dari terbesar)
-        $perNama = $laporan->groupBy('nama')->map(fn ($g) => [
-            'jumlah' => $g->count(),
-            'total'  => $g->sum(fn ($i) => $i->volume * $i->harga_satuan),
-        ])->sortByDesc('total');
+public function petugas(Request $request)
+{
+    $batas = 3405000;
 
-        return view('petugas.dashboard', [
-            'batas'          => $batas,
-            'totalLaporan'   => $laporan->count(),
-            'totalNilai'     => $laporan->sum(fn ($i) => $i->volume * $i->harga_satuan),
-            'melebihiBatas'  => $perNama->filter(fn ($n) => $n['total'] > $batas)->count(),
-            'topNama'        => $perNama->take(5),
-            'laporanTerbaru' => LaporanSpk::latest()->take(5)->get(),
-        ]);
-    }
+    // Daftar nama bulan
+    $daftarBulan = [
+        'Januari', 'Februari', 'Maret', 'April',
+        'Mei', 'Juni', 'Juli', 'Agustus',
+        'September', 'Oktober', 'November', 'Desember'
+    ];
+
+    // Default bulan dan tahun saat ini
+    $bulanSekarang = now()->locale('id')->translatedFormat('F');
+    $tahunSekarang = now()->year;
+
+    $bulanTerpilih = $request->input('bulan', $bulanSekarang);
+    $tahunTerpilih = $request->input('tahun', $tahunSekarang);
+
+    // Ambil data hanya berdasarkan bulan dan tahun terpilih
+    $laporan = LaporanSpk::where('bulan', $bulanTerpilih)
+        ->where('tahun', $tahunTerpilih)
+        ->get();
+
+    // Kelompokkan berdasarkan nama dan kecamatan
+    $perNama = $laporan->groupBy(function ($item) {
+        return mb_strtolower(trim($item->nama))
+            . '|'
+            . mb_strtolower(trim($item->kecamatan));
+    })->map(function ($group) {
+        return [
+            'nama' => $group->first()->nama,
+            'kecamatan' => $group->first()->kecamatan,
+            'jumlah' => $group->count(),
+            'total' => $group->sum(function ($item) {
+                return $item->volume * $item->harga_satuan;
+            }),
+        ];
+    })->sortByDesc('total');
+
+    return view('petugas.dashboard', [
+        'batas' => $batas,
+        'totalLaporan' => $laporan->count(),
+
+        'totalNilai' => $laporan->sum(function ($item) {
+            return $item->volume * $item->harga_satuan;
+        }),
+
+        'melebihiBatas' => $perNama->filter(function ($row) use ($batas) {
+            return $row['total'] > $batas;
+        })->count(),
+
+        'topNama' => $perNama->take(5),
+
+        'laporanTerbaru' => $laporan
+            ->sortByDesc('created_at')
+            ->take(5),
+
+        'bulanTerpilih' => $bulanTerpilih,
+        'tahunTerpilih' => $tahunTerpilih,
+        'daftarBulan' => $daftarBulan,
+    ]);
+}
+
 }

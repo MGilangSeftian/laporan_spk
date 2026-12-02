@@ -20,18 +20,41 @@ class MasterPetugasController extends Controller
     // Upload Excel master petugas
     public function import(Request $request)
     {
-        $request->validate([
-            'file' => 'required|mimes:xlsx,xls,csv|max:102400',
-        ]);
-
-        Excel::import(
-            new MasterPetugasImport,
-            $request->file('file')
+        $validator = \Illuminate\Support\Facades\Validator::make(
+            $request->all(),
+            [
+                'file' => 'required|file|mimes:xlsx,xls,csv|max:102400',
+            ],
+            [
+                'file.required' => 'Silakan pilih file Excel terlebih dahulu.',
+                'file.file' => 'File yang diunggah tidak valid.',
+                'file.mimes' => 'Format file harus XLSX, XLS, atau CSV.',
+                'file.max' => 'Ukuran file terlalu besar. Maksimal 100 MB.',
+            ]
         );
 
-        return redirect()
-            ->route('master-petugas.index')
-            ->with('success', 'Data master petugas berhasil diimpor.');
+        if ($validator->fails()) {
+            return redirect()
+                ->route('master-petugas.index')
+                ->with('error', $validator->errors()->first('file'));
+        }
+
+        try {
+            Excel::import(
+                new MasterPetugasImport,
+                $request->file('file')
+            );
+
+            return redirect()
+                ->route('master-petugas.index')
+                ->with('success', 'Data master petugas berhasil diimpor.');
+
+        } catch (\Throwable $e) {
+
+            return redirect()
+                ->route('master-petugas.index')
+                ->with('error', 'Gagal mengimpor data: ' . $e->getMessage());
+        }
     }
 
 

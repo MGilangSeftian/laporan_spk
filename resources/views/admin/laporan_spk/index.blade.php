@@ -25,7 +25,6 @@
                     Upload Master Petugas
                 </a>
             @endif
-
             @if(auth()->user()->role === 'petugas')
                 <button type="button"
                         class="btn btn-primary"
@@ -35,7 +34,6 @@
                     Tambah Laporan B-MAX
                 </button>
             @endif
-
         </div>
 
     </div>
@@ -117,16 +115,33 @@
                     </select>
                 </div>
 
-                <div class="col-md-auto">
-                    <button type="submit" class="btn btn-primary">
-                        <i class="bi bi-funnel me-1"></i> Filter
-                    </button>
 
-                    <a href="{{ route('laporan-spk.index') }}"
-                    class="btn btn-secondary">
-                        Kembali ke Bulan Ini
-                    </a>
-                </div>
+            <div class="col-md-auto d-flex flex-wrap gap-2">
+
+                <button type="submit" class="btn btn-primary">
+                    <i class="bi bi-funnel me-1"></i>
+                    Filter
+                </button>
+
+                <a href="{{ route('laporan-spk.index') }}"
+                class="btn btn-secondary">
+                    Kembali ke Bulan Ini
+                </a>
+
+                @if(in_array(auth()->user()->role, ['admin']))
+                    @if(!empty($bulanTerpilih) && !empty($tahunTerpilih))
+                        <a href="{{ route('laporan-spk.export-pdf', [
+                            'bulan' => $bulanTerpilih,
+                            'tahun' => $tahunTerpilih
+                        ]) }}"
+                        class="btn btn-danger">
+                            <i class="bi bi-file-earmark-pdf me-1"></i>
+                            Export PDF
+                        </a>
+                    @endif
+                @endif
+
+            </div>
 
             </form>
 

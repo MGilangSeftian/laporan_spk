@@ -79,7 +79,12 @@
                 @endphp
                 <div class="mb-3">
                     <div class="d-flex justify-content-between">
-                        <span class="fw-semibold">{{ $nama }}</span>
+                        <div>
+                            <span class="fw-semibold">{{ $row['nama'] }}</span>
+                            <small class="text-muted d-block">
+                                {{ $row['kecamatan'] }}
+                            </small>
+                        </div>
                         <span class="fw-semibold {{ $lebih ? 'text-danger' : 'text-success' }}">
                             Rp {{ number_format($row['total'], 0, ',', '.') }}
                         </span>
@@ -113,7 +118,7 @@
                     <tbody>
                         @forelse($topKegiatan as $kegiatan => $row)
                             <tr>
-                                <td>{{ $kegiatan }}</td>
+                                <td>{{ $row['kegiatan'] }}</td>
                                 <td class="text-end">{{ number_format($row['volume'], 0, ',', '.') }}</td>
                                 <td class="text-end fw-semibold">
                                     Rp {{ number_format($row['total'], 0, ',', '.') }}

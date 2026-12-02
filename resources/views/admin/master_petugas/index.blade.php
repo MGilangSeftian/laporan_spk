@@ -64,24 +64,21 @@
                     <div class="col-lg-7">
                         <form action="{{ route('master-petugas.import') }}"
                             method="POST"
-                            enctype="multipart/form-data">
-
+                            enctype="multipart/form-data"
+                            id="formImportMaster">
                             @csrf
 
-                            <label class="form-label">
-                                Pilih File Excel
-                            </label>
+                            <label class="form-label">Pilih File Excel</label>
 
                             <div class="input-group">
                                 <input type="file"
                                     name="file"
+                                    id="fileMaster"
                                     class="form-control @error('file') is-invalid @enderror"
-                                    accept=".xlsx,.xls,.csv"
-                                    required>
+                                    accept=".xlsx,.xls,.csv">
 
                                 <button type="submit" class="btn btn-success">
-                                    <i class="bi bi-upload me-1"></i>
-                                    Upload Data
+                                    <i class="bi bi-upload me-1"></i> Upload Data
                                 </button>
                             </div>
 
@@ -95,7 +92,6 @@
                                 <i class="bi bi-info-circle me-1"></i>
                                 Format XLSX, XLS, atau CSV. Maksimal 100 MB.
                             </small>
-
                         </form>
                     </div>
 
@@ -281,7 +277,7 @@
 
                 <div id="hapusPeringatan" class="alert alert-warning small text-start mt-3 mb-0 d-none">
                     <i class="bi bi-info-circle-fill me-1"></i>
-                    Petugas ini memiliki <strong id="hapusJumlah"></strong> laporan SPK.
+                    Petugas ini memiliki <strong id="hapusJumlah"></strong> laporan B-MAX.
                     Laporan tersebut <strong>tidak ikut terhapus</strong>, tetapi petugas
                     tidak bisa dipilih lagi untuk laporan baru.
                 </div>
@@ -333,11 +329,6 @@
                         akan dihapus secara permanen.
                     </p>
 
-                    <div class="alert alert-warning text-start small">
-                        <i class="bi bi-info-circle-fill me-1"></i>
-                        Data laporan SPK yang sudah tersimpan tidak ikut dihapus.
-                    </div>
-
                     <label class="form-label fw-semibold">
                         Ketik <span class="text-danger">HAPUS</span> untuk melanjutkan
                     </label>
@@ -371,4 +362,31 @@
         </div>
     </div>
 </div>
+
+{{-- Notifikasi SweetAlert2 --}}
+@if(session('success'))
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            Swal.fire({
+                icon: 'success',
+                title: 'Berhasil!',
+                text: @json(session('success')),
+                confirmButtonColor: '#198754'
+            });
+        });
+    </script>
+@endif
+
+@if(session('error'))
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            Swal.fire({
+                icon: 'error',
+                title: 'Upload Gagal!',
+                text: @json(session('error')),
+                confirmButtonColor: '#dc3545'
+            });
+        });
+    </script>
+@endif
 @endsection

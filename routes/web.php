@@ -39,6 +39,10 @@ Route::middleware(['auth', 'role:admin'])->group(function () {
     Route::get('/admin/dashboard', [DashboardController::class, 'admin'])
         ->name('admin.dashboard');
 
+        // Export Semua Data Laporan SPK ke PDF
+    Route::get('/laporan-spk/export-pdf', [LaporanSpkController::class, 'exportPdf'])
+        ->name('laporan-spk.export-pdf');
+
     // Master Petugas
     Route::get('/master-petugas', [MasterPetugasController::class, 'index'])
         ->name('master-petugas.index');
